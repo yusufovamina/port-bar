@@ -89,6 +89,6 @@ export function useI18n() {
   return ctx;
 }
 
-export function whatsappHref(prefill: string) {
-  return `https://wa.me/972535005793?text=${encodeURIComponent(prefill)}`;
+export function whatsappHref(_prefill: string) {
+  return "#visit";
 }

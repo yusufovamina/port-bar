@@ -28,12 +28,7 @@ export function Hero() {
           </h1>
           <p className="underline-scribble mt-5 max-w-md text-lg leading-snug">{t.heroSub}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={whatsappHref(t.whatsappPrefill)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-magenta"
-            >
+            <a href={whatsappHref(t.whatsappPrefill)} className="btn btn-magenta">
               {t.ctaWhatsapp}
             </a>
             <a href="#events" className="btn btn-cyan">

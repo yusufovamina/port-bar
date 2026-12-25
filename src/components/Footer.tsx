@@ -19,7 +19,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <span className="stamp h-12 w-12 text-[0.7rem] text-signal">{t.footerAge}</span>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="mono text-cyan">
+          <a href={INSTAGRAM_URL} className="mono text-cyan">
             <Ltr>{INSTAGRAM_HANDLE}</Ltr>
           </a>
           <a href={whatsappHref(t.whatsappPrefill)} className="mono text-magenta">

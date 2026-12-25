@@ -55,12 +55,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <LanguageSwitch locale={locale} setLocale={setLocale} label={t.langLabel} t={t} />
           <span className="hidden md:contents">
-            <a
-              href={whatsappHref(t.whatsappPrefill)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-magenta text-[0.85rem]"
-            >
+            <a href={whatsappHref(t.whatsappPrefill)} className="btn btn-magenta text-[0.85rem]">
               {t.ctaBook}
             </a>
           </span>
@@ -89,12 +84,7 @@ export function Header() {
                 {t[item.key]}
               </a>
             ))}
-            <a
-              href={whatsappHref(t.whatsappPrefill)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-paper mt-3 w-fit"
-            >
+            <a href={whatsappHref(t.whatsappPrefill)} className="btn btn-paper mt-3 w-fit">
               {t.ctaBook}
             </a>
           </nav>

@@ -41,7 +41,7 @@ export function Location() {
             <div className="outline bg-acid p-4" style={{ transform: "rotate(-2.5deg)" }}>
               <dt className="mono text-[0.7rem]">{t.instagramCta}</dt>
               <dd className="text-2xl font-black">
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                <a href={INSTAGRAM_URL}>
                   <Ltr>{INSTAGRAM_HANDLE}</Ltr>
                 </a>
               </dd>
@@ -49,20 +49,10 @@ export function Location() {
           </dl>
         </div>
         <div className="flex flex-col justify-end gap-4">
-          <a
-            href={MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-paper w-fit"
-          >
+          <a href={MAPS_URL} className="btn btn-paper w-fit">
             {t.mapsCta}
           </a>
-          <a
-            href={whatsappHref(t.whatsappPrefill)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ink w-fit"
-          >
+          <a href={whatsappHref(t.whatsappPrefill)} className="btn btn-ink w-fit">
             {t.ctaBook}
           </a>
           <p className="display text-[clamp(4rem,12vw,8rem)] leading-none text-ink/20">
