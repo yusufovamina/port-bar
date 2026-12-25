@@ -1,26 +1,326 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0b0f;
+  --paper: #f2ede3;
+  --magenta: #ff2e93;
+  --cyan: #19d3f3;
+  --signal: #ff4b1f;
+  --acid: #d7ff3a;
+  --sx: 6px;
+  --sy: 6px;
+}
+
+[dir="rtl"] {
+  --sx: -6px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-magenta: var(--magenta);
+  --color-cyan: var(--cyan);
+  --color-signal: var(--signal);
+  --color-acid: var(--acid);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
+  overflow-x: hidden;
+  font-family: var(--font-heebo), var(--font-rubik), sans-serif;
+  font-weight: 500;
+}
+
+html[lang="he"] {
+  font-family: var(--font-heebo), var(--font-rubik), sans-serif;
+}
+
+html[lang="ru"],
+html[lang="en"] {
+  font-family: var(--font-heebo), var(--font-rubik), sans-serif;
+}
+
+.display {
+  font-family: var(--font-oswald), var(--font-rubik), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.82;
+}
+
+html[lang="he"] .display {
+  font-family: var(--font-rubik), var(--font-heebo), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.ltr-isolate {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+
+.hard {
+  box-shadow: var(--sx) var(--sy) 0 var(--ink);
+}
+
+.hard-paper {
+  box-shadow: var(--sx) var(--sy) 0 var(--paper);
+}
+
+.outline {
+  border: 3px solid var(--ink);
+}
+
+.by3 {
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.bb3 {
+  border-bottom: 3px solid var(--ink);
+}
+
+.bt3 {
+  border-top: 3px solid var(--ink);
+}
+
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.paper-noise {
+  background-color: var(--paper);
+  background-image: url("/grain.svg");
+  background-size: 160px 160px;
+  color: var(--ink);
+}
+
+.cut {
+  clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%);
+}
+
+.cut-up {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
+}
+
+.sticker {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: var(--sx) 8px 0 var(--ink);
+}
+
+.sticker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.18) saturate(1.15);
+}
+
+.tape {
+  background: var(--acid);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+}
+
+.stamp {
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-12deg);
+}
+
+.ticket {
+  border: 3px solid var(--ink);
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--sx) var(--sy) 0 var(--ink);
+}
+
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.ticket::before {
+  inset-inline-start: -11px;
+}
+
+.ticket::after {
+  inset-inline-end: -11px;
+}
+
+.perf {
+  border-top: 3px dashed var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-oswald), var(--font-rubik), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--sx) var(--sy) 0 var(--ink);
+  border-radius: 0;
+}
+
+html[lang="he"] .btn {
+  font-family: var(--font-rubik), sans-serif;
+  font-weight: 900;
+}
+
+.btn:hover {
+  transform: translate(var(--sx), var(--sy));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn-magenta {
+  background: var(--magenta);
+  color: var(--ink);
+}
+
+.btn-cyan {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.btn-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--paper);
+  box-shadow: var(--sx) var(--sy) 0 var(--paper);
+}
+
+.vert {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .vert {
+  transform: none;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-crop {
+  margin-inline-start: -0.08em;
+}
+
+@media (min-width: 1024px) {
+  .hero-cow {
+    transform: translateY(2rem) translateX(1.4rem);
+  }
+  [dir="rtl"] .hero-cow {
+    transform: translateY(2rem) translateX(-1.4rem);
+  }
+}
+
+.underline-scribble {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' fill='none'%3E%3Cpath d='M1 6c18-4 30 4 48 0 16-4 28 3 46-1 8-2 18 2 24 1' stroke='%230B0B0F' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 120px 10px;
+  padding-bottom: 0.2em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .btn:hover {
+    animation: none;
+    transform: none;
+  }
 }
